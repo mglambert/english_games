@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lexi — Juegos de Idioma</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">Lexi</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btn-change-file" class="btn-ghost btn-sm hidden" type="button">
+          Cambiar archivo
+        </button>
+        <button id="btn-theme" class="btn-icon" type="button" aria-label="Cambiar tema" title="Cambiar tema claro/oscuro">
+          <span id="theme-icon" aria-hidden="true">◐</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- SCREEN 1: UPLOAD -->
+      <section id="view-upload" class="view">
+        <div class="hero">
+          <h1>Práctica de idiomas, sin ruido.</h1>
+          <p class="subtitle">
+            Carga un archivo de ejercicios en <code>.json</code>, <code>.toml</code> o <code>.yaml</code> para comenzar una sesión interactiva.
+          </p>
+        </div>
+
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Seleccionar o arrastrar archivo de ejercicios">
+          <input id="file-input" type="file" accept=".json,.toml,.yaml,.yml" hidden />
+          <div class="dropzone-icon" aria-hidden="true">↑</div>
+          <p class="dropzone-title">Arrastra tu archivo aquí</p>
+          <p class="dropzone-hint">o haz clic para seleccionarlo desde tu equipo</p>
+          <span class="dropzone-formats">JSON · TOML · YAML</span>
+        </div>
+
+        <label class="option-row">
+          <input id="opt-shuffle" type="checkbox" />
+          <span>Mezclar aleatoriamente el orden de los ejercicios</span>
+        </label>
+
+        <div id="upload-error" class="alert alert-error hidden" role="alert">
+          <p id="upload-error-title" class="alert-title"></p>
+          <ul id="upload-error-list" class="alert-list"></ul>
+        </div>
+
+        <details class="format-help">
+          <summary>Formato de archivos y ejemplos descargables</summary>
+          <div class="format-help-body">
+            <p class="muted">
+              Tipos soportados en el campo <code>type</code>:
+              <code>fill_blank</code> (huecos con <code>___</code>),
+              <code>order_words</code> (ordenar palabras),
+              <code>order_sentences</code> (ordenar párrafo) y
+              <code>match_pairs</code> (juntar pares).
+            </p>
+            <div class="template-links">
+              <a class="btn-secondary btn-sm" href="/api/templates/json" download>Ejemplo .json</a>
+              <a class="btn-secondary btn-sm" href="/api/templates/toml" download>Ejemplo .toml</a>
+              <a class="btn-secondary btn-sm" href="/api/templates/yaml" download>Ejemplo .yaml</a>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- SCREEN 2: PLAY -->
+      <section id="view-play" class="view hidden">
+        <div class="session-meta">
+          <div class="session-meta-top">
+            <div>
+              <h2 id="pack-title" class="pack-title"></h2>
+              <p id="pack-desc" class="pack-desc hidden"></p>
+            </div>
+            <div class="session-counters">
+              <span id="progress-label" class="mono">1 / 5</span>
+              <span class="sep">·</span>
+              <span id="score-label" class="mono">0 aciertos</span>
+            </div>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <article class="card">
+          <div class="card-header">
+            <span id="exercise-badge" class="badge"></span>
+            <button id="btn-hint" class="btn-ghost btn-sm hidden" type="button">
+              Ver pista
+            </button>
+          </div>
+
+          <p id="exercise-prompt" class="exercise-prompt"></p>
+          <p id="exercise-hint" class="hint-box hidden"></p>
+
+          <div id="game-stage" class="game-stage"></div>
+
+          <div id="feedback-box" class="feedback hidden" role="status" aria-live="polite">
+            <p id="feedback-title" class="feedback-title"></p>
+            <div id="feedback-body" class="feedback-body"></div>
+            <p id="feedback-explanation" class="feedback-explanation hidden"></p>
+          </div>
+
+          <div class="card-footer">
+            <button id="btn-reset-exercise" class="btn-ghost hidden" type="button">
+              Limpiar
+            </button>
+            <div class="footer-right">
+              <button id="btn-check" class="btn-primary" type="button">
+                Comprobar
+              </button>
+              <button id="btn-next" class="btn-primary hidden" type="button">
+                Siguiente →
+              </button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- SCREEN 3: SUMMARY -->
+      <section id="view-summary" class="view hidden">
+        <div class="card summary-card">
+          <span class="badge">Sesión completada</span>
+          <h2 id="summary-title" class="summary-title"></h2>
+          <div class="summary-score-wrap">
+            <span id="summary-percent" class="summary-percent">0%</span>
+            <span id="summary-fraction" class="summary-fraction">0 / 0 correctos</span>
+          </div>
+
+          <div id="summary-breakdown" class="breakdown"></div>
+
+          <div class="summary-actions">
+            <button id="btn-retry-missed" class="btn-primary hidden" type="button">
+              Repasar incorrectos
+            </button>
+            <button id="btn-restart-all" class="btn-secondary" type="button">
+              Jugar de nuevo
+            </button>
+            <button id="btn-load-another" class="btn-ghost" type="button">
+              Cargar otro archivo
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
