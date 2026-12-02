@@ -1,0 +1,61 @@
+title = "English Essentials — Práctica Mixta"
+description = "Paquete de ejemplo en formato TOML con los 4 modos de juego."
+language = "en"
+shuffle_exercises = false
+
+[[exercises]]
+id = "fb-1"
+type = "fill_blank"
+prompt = "Completa los verbos en pasado simple."
+sentence = "Yesterday she ___ to the local market and ___ fresh berries."
+answers = ["went", ["bought", "purchased"]]
+choices = ["go", "went", "bought", "buy", "gone"]
+hint = "Pasado simple de 'go' y 'buy'."
+explanation = "'Go' es irregular (went) y 'buy' cambia a 'bought' (también se acepta 'purchased')."
+
+[[exercises]]
+id = "ow-1"
+type = "order_words"
+prompt = "Ordena las palabras para formar la oración correcta."
+context = "Nunca he estado en Kioto."
+words = ["I", "have", "never", "been", "to", "Kyoto."]
+distractors = ["ever"]
+hint = "Present perfect: sujeto + have + adverbio + participio."
+explanation = "'Never' se ubica entre el auxiliar 'have' y el participio pasado 'been'."
+
+[[exercises]]
+id = "os-1"
+type = "order_sentences"
+prompt = "Ordena las oraciones para construir un párrafo coherente."
+context = "A quiet morning routine"
+sentences = [
+  "First, I wake up at seven o'clock and open the curtains.",
+  "Then, I grind some coffee beans and brew a warm cup.",
+  "After breakfast, I grab my coat and walk to the station.",
+  "Finally, I arrive at the office feeling calm and focused.",
+]
+hint = "Observa los conectores temporales: First, Then, After, Finally."
+explanation = "Los conectores de secuencia establecen el orden cronológico natural del párrafo."
+
+[[exercises]]
+id = "mp-1"
+type = "match_pairs"
+prompt = "Une cada palabra o falso amigo con su significado real."
+hint = "'Actually' es un falso amigo muy común."
+explanation = "'Actually' significa 'en realidad', mientras que 'actualmente' se traduce como 'currently'."
+
+[[exercises.pairs]]
+left = "to borrow"
+right = "pedir prestado"
+
+[[exercises.pairs]]
+left = "to lend"
+right = "prestar"
+
+[[exercises.pairs]]
+left = "actually"
+right = "en realidad"
+
+[[exercises.pairs]]
+left = "currently"
+right = "actualmente"

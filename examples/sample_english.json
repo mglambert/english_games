@@ -1,0 +1,64 @@
+{
+  "title": "English Essentials — Práctica Mixta",
+  "description": "Paquete de ejemplo con los 4 modos: completar, ordenar palabras, ordenar párrafo y juntar pares.",
+  "language": "en",
+  "shuffle_exercises": false,
+  "exercises": [
+    {
+      "id": "fb-1",
+      "type": "fill_blank",
+      "prompt": "Completa los verbos en pasado simple.",
+      "sentence": "Yesterday she ___ to the local market and ___ fresh berries.",
+      "answers": ["went", ["bought", "purchased"]],
+      "choices": ["go", "went", "bought", "buy", "gone"],
+      "hint": "Pasado simple de 'go' y 'buy'.",
+      "explanation": "'Go' es irregular (went) y 'buy' cambia a 'bought' (también se acepta 'purchased')."
+    },
+    {
+      "id": "fb-2",
+      "type": "fill_blank",
+      "prompt": "Escribe las preposiciones de tiempo correctas.",
+      "sentence": "The meeting starts ___ 9:30 ___ Monday morning.",
+      "answers": ["at", "on"],
+      "hint": "Usamos 'at' para horas exactas y otra preposición para días de la semana.",
+      "explanation": "En inglés se usa 'at' para horas (at 9:30) y 'on' para días específicos (on Monday)."
+    },
+    {
+      "id": "ow-1",
+      "type": "order_words",
+      "prompt": "Ordena las palabras para formar la oración correcta.",
+      "context": "Nunca he estado en Kioto.",
+      "words": ["I", "have", "never", "been", "to", "Kyoto."],
+      "distractors": ["ever"],
+      "hint": "Present perfect: sujeto + have + adverbio + participio.",
+      "explanation": "'Never' se ubica entre el auxiliar 'have' y el participio pasado 'been'."
+    },
+    {
+      "id": "os-1",
+      "type": "order_sentences",
+      "prompt": "Ordena las oraciones para construir un párrafo coherente.",
+      "context": "A quiet morning routine",
+      "sentences": [
+        "First, I wake up at seven o'clock and open the curtains.",
+        "Then, I grind some coffee beans and brew a warm cup.",
+        "After breakfast, I grab my coat and walk to the station.",
+        "Finally, I arrive at the office feeling calm and focused."
+      ],
+      "hint": "Observa los conectores temporales: First, Then, After, Finally.",
+      "explanation": "Los conectores de secuencia establecen el orden cronológico natural del párrafo."
+    },
+    {
+      "id": "mp-1",
+      "type": "match_pairs",
+      "prompt": "Une cada palabra o falso amigo con su significado real.",
+      "pairs": [
+        { "left": "to borrow", "right": "pedir prestado" },
+        { "left": "to lend", "right": "prestar" },
+        { "left": "actually", "right": "en realidad" },
+        { "left": "currently", "right": "actualmente" }
+      ],
+      "hint": "'Actually' es un falso amigo muy común.",
+      "explanation": "'Actually' significa 'en realidad', mientras que 'actualmente' se traduce como 'currently'."
+    }
+  ]
+}
